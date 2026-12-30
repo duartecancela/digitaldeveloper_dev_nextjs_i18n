@@ -14,6 +14,7 @@ import { Metadata } from 'next'
 import { dir } from 'i18next'
 import { LocaleTypes, locales } from './i18n/settings'
 import TwSizeIndicator from '@/components/helper/TwSizeIndicator'
+import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -28,9 +29,15 @@ const space_grotesk = Space_Grotesk({
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
-  const locale = (await params).locale
+  const rawLocale = (await params).locale
+
+  if (!locales.some((item) => item === rawLocale)) {
+    notFound()
+  }
+
+  const locale = rawLocale as LocaleTypes
 
   return {
     metadataBase: new URL(siteMetadata.siteUrl),
@@ -81,9 +88,15 @@ export default async function RootLayout({
   params,
 }: {
   children: React.ReactNode
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: string }>
 }) {
-  const locale = (await params).locale
+  const rawLocale = (await params).locale
+
+  if (!locales.some((item) => item === rawLocale)) {
+    notFound()
+  }
+
+  const locale = rawLocale as LocaleTypes
 
   return (
     <html
