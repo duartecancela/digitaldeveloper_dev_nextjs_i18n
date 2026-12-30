@@ -1,0 +1,98 @@
+---
+title: Robô 4WD IoT para deteção e dissuasão de pragas
+date: '2026-12-11'
+tags: ['Robotics', 'IoT', 'ESP32', 'Raspberry Pi', 'Computer Vision', 'MQTT']
+draft: false
+summary: Desenvolvimento de um robô móvel semi-autónomo para agricultura de precisão, integrando sistemas embebidos, IoT, visão computacional e uma aplicação web de monitorização e controlo em tempo real.
+image: 'robot-4wd-iot.png'
+authors: ['duarte-cancela']
+language: pt
+---
+
+Este projeto foi desenvolvido no âmbito da minha dissertação do **Mestrado em Engenharia Informática e Internet das Coisas**, no Instituto Politécnico de Beja, sob orientação do Professor Doutor João Carlos da Silva Martins. A dissertação foi defendida a 11 de dezembro de 2026.
+
+O trabalho consistiu no desenvolvimento de um robô móvel semi-autónomo com tração às quatro rodas (4WD), concebido para explorar métodos automatizados de deteção e dissuasão de pragas na agricultura de precisão, como alternativa potencial à utilização de produtos químicos.
+
+## 🚀 Objetivos
+
+- Desenvolver uma plataforma robótica móvel baseada em tecnologias IoT.
+- Recolher e monitorizar dados de sensores em tempo real.
+- Implementar um sistema de visão computacional para deteção e seguimento automático de alvos.
+- Integrar um mecanismo experimental de dissuasão visual.
+- Desenvolver uma aplicação web para monitorização, controlo remoto e registo de dados.
+
+## ⚙️ Hardware
+
+- **ESP32** — aquisição de dados dos sensores e controlo de baixo nível.
+- **Raspberry Pi 4** — processamento de imagem e execução dos serviços de comunicação e controlo de alto nível.
+- **Chassi em perfil de alumínio** com quatro motores e dois drivers de potência.
+- **Sensores ToF (VL53L0X)** para medição de distâncias.
+- **MPU6050** para medição inercial e **BME280** para monitorização ambiental.
+- **Câmara e mecanismo pan-tilt** com servomotores, integrados no sistema experimental de dissuasão visual por laser.
+- **Bateria recarregável** com sistema de gestão e distribuição de energia.
+
+## 🛠️ Tecnologias de software
+
+- **C/C++** — firmware do ESP32.
+- **Python, OpenCV e SSD MobileNet V3** — processamento de imagem e deteção de objetos.
+- **MQTT e Eclipse Mosquitto** — comunicação entre os módulos.
+- **Node.js e Express** — backend de comunicação.
+- **React** — interface web de monitorização e controlo.
+- **Socket.IO** — comunicação em tempo real com a interface web.
+- **MongoDB** — armazenamento de telemetria, estados e mensagens.
+- **Docker** — execução e gestão de serviços.
+
+## 🧱 Arquitetura
+
+A arquitetura do sistema foi concebida de forma modular, separando as tarefas de controlo de baixo nível, executadas pelo ESP32, das tarefas de maior complexidade computacional, executadas pelo Raspberry Pi 4.
+
+A comunicação entre os módulos é assegurada pelo protocolo MQTT, permitindo a troca de telemetria, estados e comandos. O backend estabelece a ligação entre a infraestrutura IoT, a base de dados MongoDB e a aplicação web.
+
+Esta abordagem facilita a manutenção do sistema e a integração futura de novos sensores, atuadores e funcionalidades.
+
+## 🖥️ Aplicação web
+
+A interface web permite:
+
+- Visualizar os dados dos sensores em tempo real.
+- Monitorizar o estado dos diferentes subsistemas.
+- Controlar remotamente a deslocação através de um joystick virtual.
+- Acompanhar a transmissão de vídeo e as deteções efetuadas pelo sistema de visão.
+- Registar dados de funcionamento para análise posterior.
+
+## 🔬 Testes e resultados
+
+O protótipo foi submetido a testes em ambiente interior controlado, nos quais foi validado o funcionamento integrado da locomoção, dos sensores, da comunicação MQTT, da transmissão de vídeo, da deteção de objetos, do seguimento automático e da persistência de dados.
+
+Foram utilizadas imagens impressas de aves para avaliar a cadeia de deteção, seguimento e atuação do mecanismo de dissuasão, sem testar o sistema em animais vivos.
+
+Os resultados demonstraram a viabilidade técnica da arquitetura proposta enquanto prova de conceito. Contudo, não demonstram a eficácia da dissuasão em condições agrícolas reais. Foram ainda identificadas limitações relacionadas com a iluminação, a complexidade dos cenários visuais e a capacidade de processamento do Raspberry Pi 4.
+
+A locomoção permanece baseada principalmente no controlo remoto, não dispondo ainda de navegação totalmente autónoma.
+
+## 📱 Trabalho futuro
+
+- Implementação de navegação autónoma com SLAM e sensores LiDAR.
+- Utilização de modelos de visão computacional especializados na deteção de aves.
+- Integração com ROS 2.
+- Desenvolvimento de uma placa eletrónica dedicada (PCB) e melhoria da autonomia energética.
+- Avaliação do protótipo em condições reais de utilização, sujeita aos requisitos de segurança e bem-estar animal aplicáveis.
+- Evolução dos mecanismos de dissuasão e da plataforma de monitorização.
+
+## 🎓 Enquadramento académico
+
+- **Curso:** Mestrado em Engenharia Informática e Internet das Coisas
+- **Instituição:** Instituto Politécnico de Beja
+- **Orientador:** Professor Doutor João Carlos da Silva Martins
+- **Ano:** 2026
+
+Este projeto representa a aplicação conjunta dos conhecimentos adquiridos ao longo do mestrado nas áreas de robótica, eletrónica, sistemas embebidos, IoT, inteligência artificial e desenvolvimento full stack.
+
+## 🔗 Ligações úteis
+
+- [Código-fonte do projeto no GitHub](https://github.com/duartecancela/iot_robot)
+- [ESP32](https://www.espressif.com/)
+- [Raspberry Pi](https://www.raspberrypi.com/)
+- [OpenCV](https://opencv.org/)
+- [Eclipse Mosquitto](https://mosquitto.org/)
+- [React](https://react.dev/)

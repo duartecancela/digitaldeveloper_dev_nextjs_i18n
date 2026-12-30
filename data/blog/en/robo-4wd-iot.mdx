@@ -1,0 +1,98 @@
+---
+title: 4WD IoT Robot for Pest Detection and Deterrence
+date: '2026-12-11'
+tags: ['Robotics', 'IoT', 'ESP32', 'Raspberry Pi', 'Computer Vision', 'MQTT']
+draft: false
+summary: Development of a semi-autonomous mobile robot for precision agriculture, integrating embedded systems, IoT, computer vision, and a web application for real-time monitoring and control.
+image: 'robot-4wd-iot.png'
+authors: ['duarte-cancela']
+language: en
+---
+
+This project was developed as part of my **Master's dissertation in Computer Engineering and Internet of Things** at the Polytechnic Institute of Beja, under the supervision of Professor João Carlos da Silva Martins. The dissertation was defended on 11 December 2026.
+
+The project involved developing a four-wheel-drive (4WD) semi-autonomous mobile robot designed to explore automated methods of pest detection and deterrence in precision agriculture as a potential alternative to chemical treatments.
+
+## 🚀 Objectives
+
+- Develop a mobile robotic platform based on IoT technologies.
+- Collect and monitor sensor data in real time.
+- Implement a computer vision system for automatic target detection and tracking.
+- Integrate an experimental visual deterrence mechanism.
+- Develop a web application for monitoring, remote control, and data logging.
+
+## ⚙️ Hardware
+
+- **ESP32** — sensor data acquisition and low-level control.
+- **Raspberry Pi 4** — image processing and execution of communication and high-level control services.
+- **Aluminium profile chassis** with four motors and two power drivers.
+- **ToF sensors (VL53L0X)** for distance measurement.
+- **MPU6050** for inertial measurement and **BME280** for environmental monitoring.
+- **Camera and servo-driven pan-tilt mechanism**, integrated into the experimental laser-based visual deterrence system.
+- **Rechargeable battery** with power management and distribution.
+
+## 🛠️ Software Technologies
+
+- **C/C++** — ESP32 firmware.
+- **Python, OpenCV and SSD MobileNet V3** — image processing and object detection.
+- **MQTT and Eclipse Mosquitto** — communication between modules.
+- **Node.js and Express** — communication backend.
+- **React** — web-based monitoring and control interface.
+- **Socket.IO** — real-time communication with the web interface.
+- **MongoDB** — storage of telemetry, system states, and messages.
+- **Docker** — service execution and management.
+
+## 🧱 Architecture
+
+The system was designed around a modular architecture, separating low-level control tasks performed by the ESP32 from more computationally demanding tasks performed by the Raspberry Pi 4.
+
+Communication between the modules is handled through the MQTT protocol, enabling the exchange of telemetry, system states, and commands. The backend connects the IoT infrastructure, MongoDB database, and web application.
+
+This approach facilitates system maintenance and the future integration of new sensors, actuators, and features.
+
+## 🖥️ Web Application
+
+The web interface allows users to:
+
+- Visualize sensor data in real time.
+- Monitor the status of the different subsystems.
+- Remotely control the robot's movement using a virtual joystick.
+- View the video stream and detections performed by the computer vision system.
+- Record operational data for subsequent analysis.
+
+## 🔬 Testing and Results
+
+The prototype was tested in a controlled indoor environment to validate the integrated operation of mobility, sensors, MQTT communication, video streaming, object detection, automatic tracking, and data persistence.
+
+Printed images of birds were used to evaluate the detection, tracking, and actuation chain of the deterrence mechanism, without testing the system on live animals.
+
+The results demonstrated the technical feasibility of the proposed architecture as a proof of concept. However, they do not establish the effectiveness of deterrence under real agricultural conditions. Limitations were also identified in relation to lighting, the complexity of visual scenes, and the processing capacity of the Raspberry Pi 4.
+
+The robot's mobility remains primarily based on remote control, with fully autonomous navigation yet to be implemented.
+
+## 📱 Future Work
+
+- Implementation of autonomous navigation using SLAM and LiDAR sensors.
+- Use of computer vision models specialized in bird detection.
+- Integration with ROS 2.
+- Development of a dedicated printed circuit board (PCB) and improved energy autonomy.
+- Evaluation of the prototype under real operating conditions, subject to applicable safety and animal welfare requirements.
+- Further development of the deterrence mechanisms and monitoring platform.
+
+## 🎓 Academic Background
+
+- **Degree:** MSc in Computer Engineering and Internet of Things
+- **Institution:** Polytechnic Institute of Beja
+- **Supervisor:** Professor João Carlos da Silva Martins
+- **Year:** 2026
+
+This project represents the combined application of knowledge acquired throughout my Master's degree in robotics, electronics, embedded systems, IoT, artificial intelligence, and full-stack development.
+
+## 🔗 Useful Links
+
+- [Project source code on GitHub](https://github.com/duartecancela/iot_robot)
+- [ESP32](https://www.espressif.com/)
+- [Raspberry Pi](https://www.raspberrypi.com/)
+- [OpenCV](https://opencv.org/)
+- [Eclipse Mosquitto](https://mosquitto.org/)
+- [React](https://react.dev/)
